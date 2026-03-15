@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Priyanshi Wankhede | Personal Portfolio</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Poppins', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            primary: '#4f46e5',      // indigo-600
+            primarySoft: '#e0e7ff',  // indigo-100
+            accent: '#22c55e',       // green-500
+          },
+          boxShadow: {
+            card: '0 18px 45px rgba(15,23,42,0.12)',
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+<body
+  class="bg-slate-950 text-slate-50 antialiased font-sans dark:bg-slate-950 dark:text-slate-50"
+>
+  <!-- Page background gradient -->
+  <div class="min-h-screen bg-gradient-to-br from-slate-900 via-slate-950 to-slate-900 text-slate-100">
+
+    <!-- ===== Navbar ===== -->
+    <header
+      class="sticky top-0 z-40 border-b border-white/5 bg-slate-950/40 backdrop-blur-xl"
+    >
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="flex h-16 items-center justify-between gap-4">
+
+          <!-- Left: Logo -->
+          <a href="#home" class="flex items-center gap-2">
+            <div
+              class="flex h-9 w-9 items-center justify-center rounded-full bg-slate-100 text-slate-900 dark:bg-slate-900 dark:text-slate-50 shadow-sm"
+            >
+              <span class="text-sm font-semibold tracking-tight">P</span>
+            </div>
+            <div class="hidden sm:flex flex-col leading-tight">
+              <span class="font-display text-sm font-semibold tracking-tight">
+                Priyanshi Portfolio
+              </span>
+              <span class="text-[11px] text-slate-400">
+                Web • Cybersecurity
+              </span>
+            </div>
+          </a>
+
+          <!-- Center: Nav links -->
+          <nav
+            id="desktop-nav"
+            class="hidden items-center gap-6 rounded-full border border-white/10 bg-slate-900/70 px-5 py-2 text-sm text-slate-200 shadow-lg shadow-black/30 md:flex"
+          >
+            <a href="#home" class="nav-link text-xs font-medium tracking-wide uppercase text-slate-300 hover:text-white">
+              Home
+            </a>
+            <a href="#about" class="nav-link text-xs font-medium tracking-wide uppercase text-slate-300 hover:text-white">
+              About
+            </a>
+            <a href="#skills" class="nav-link text-xs font-medium tracking-wide uppercase text-slate-300 hover:text-white">
+              Skills
+            </a>
+            <a href="#projects" class="nav-link text-xs font-medium tracking-wide uppercase text-slate-300 hover:text-white">
+              Projects
+            </a>
+            <a href="#contact" class="nav-link text-xs font-medium tracking-wide uppercase text-slate-300 hover:text-white">
+              Contact
+            </a>
+          </nav>
+
+          <!-- Right: Dark mode + CTA + Mobile menu -->
+          <div class="flex items-center gap-3">
+
+            <!-- Dark mode toggle -->
+            <button
+              id="theme-toggle"
+              class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-slate-900/80 text-slate-300 shadow-lg shadow-black/40 transition hover:border-primary/40 hover:text-white"
+              aria-label="Toggle dark mode"
+            >
+              <!-- Sun icon -->
+              <svg id="theme-toggle-light-icon" xmlns="http://www.w3.org/2000/svg"
+                   class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                <path
+                  d="M10 3.5a.75.75 0 0 1 .75.75V6a.75.75 0 0 1-1.5 0V4.25A.75.75 0 0 1 10 3.5Zm0 8.75a2.25 2.25 0 1 0 0-4.5 2.25 2.25 0 0 0 0 4.5Zm4.95-6.45a.75.75 0 0 1 1.06 0l.79.79a.75.75 0 1 1-1.06 1.06l-.79-.79a.75.75 0 0 1 0-1.06ZM3.2 5.59a.75.75 0 0 1 1.06 0l.79.79A.75.75 0 0 1 4 7.44l-.79-.79a.75.75 0 0 1 0-1.06ZM3.5 10a.75.75 0 0 1 .75-.75H6a.75.75 0 0 1 0 1.5H4.25A.75.75 0 0 1 3.5 10Zm8.75 0a.75.75 0 0 1 .75-.75h1.75a.75.75 0 0 1 0 1.5H13a.75.75 0 0 1-.75-.75Zm-6.2 3.16a.75.75 0 0 1 0 1.06l-.79.79A.75.75 0 0 1 3.2 13.9l.79-.79a.75.75 0 0 1 1.06 0Zm9.69 0a.75.75 0 0 1 1.06 0l.79.79a.75.75 0 0 1-1.06 1.06l-.79-.79a.75.75 0 0 1 0-1.06ZM10 14a.75.75 0 0 1 .75.75V16.5a.75.75 0 0 1-1.5 0v-1.75A.75.75 0 0 1 10 14Z" />
+              </svg>
+              <!-- Moon icon -->
+              <svg id="theme-toggle-dark-icon" xmlns="http://www.w3.org/2000/svg"
+                   class="hidden h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                <path
+                  d="M17.293 13.293a8 8 0 0 1-10.586-10.586A.75.75 0 0 0 5 2.25 8.75 8.75 0 1 0 17.75 15a.75.75 0 0 0-1.457-.207Z" />
+              </svg>
+            </button>
+
+            <!-- Primary CTA (desktop) -->
+            <a
+              href="#projects"
+              class="hidden rounded-full bg-white px-4 py-2 text-xs font-semibold tracking-wide text-slate-900 shadow-lg shadow-black/30 transition hover:bg-primary hover:text-white md:inline-flex"
+            >
+              View Work
+            </a>
+
+            <!-- Mobile menu button -->
+            <button
+              id="mobile-menu-btn"
+              class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-slate-900/80 text-slate-100 shadow-lg shadow-black/40 transition hover:border-primary/40 md:hidden"
+              aria-label="Toggle navigation"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="4" y1="7" x2="20" y2="7"></line>
+                <line x1="4" y1="12" x2="20" y2="12"></line>
+                <line x1="4" y1="17" x2="20" y2="17"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile nav -->
+        <nav
+          id="mobile-nav"
+          class="mt-2 hidden flex-col gap-1 rounded-2xl border border-white/10 bg-slate-900/95 p-3 text-sm text-slate-200 shadow-xl shadow-black/40 md:hidden"
+        >
+          <a href="#home" class="mobile-link rounded-xl px-3 py-2 text-xs font-medium uppercase tracking-wide text-slate-300 hover:bg-white/5 hover:text-white">
+            Home
+          </a>
+          <a href="#about" class="mobile-link rounded-xl px-3 py-2 text-xs font-medium uppercase tracking-wide text-slate-300 hover:bg-white/5 hover:text-white">
+            About
+          </a>
+          <a href="#skills" class="mobile-link rounded-xl px-3 py-2 text-xs font-medium uppercase tracking-wide text-slate-300 hover:bg-white/5 hover:text-white">
+            Skills
+          </a>
+          <a href="#projects" class="mobile-link rounded-xl px-3 py-2 text-xs font-medium uppercase tracking-wide text-slate-300 hover:bg-white/5 hover:text-white">
+            Projects
+          </a>
+          <a href="#contact" class="mobile-link rounded-xl px-3 py-2 text-xs font-medium uppercase tracking-wide text-slate-300 hover:bg-white/5 hover:text-white">
+            Contact
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ===== Hero Section ===== -->
+    <main id="home" class="mx-auto max-w-6xl px-4 pt-10 pb-20 sm:px-6 lg:px-8 lg:pt-14">
+
+      <section
+        class="grid gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-center"
+      >
+        <!-- Left: Text content -->
+        <div class="space-y-8" data-reveal>
+          <div
+            class="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300 shadow-sm shadow-emerald-500/40"
+          >
+            <span class="inline-flex h-2 w-2 rounded-full bg-emerald-400"></span>
+            <span>Available for internships • Open to collaboration</span>
+          </div>
+
+          <div class="space-y-4">
+            <p class="text-xs font-semibold uppercase tracking-[0.25em] text-slate-400">
+              Hi, I’m
+            </p>
+            <h1
+              class="font-display text-4xl font-semibold tracking-tight text-white sm:text-5xl lg:text-6xl"
+            >
+              Hi, I’m
+              <span class="text-primary">Priyanshi.</span><br />
+              <span class="text-slate-100">
+                Computer Science Diploma Student •<br class="hidden sm:block" />
+                Web Development 
+              </span>
+            </h1>
+          </div>
+
+          <p class="max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base">
+            Computer Science diploma student skilled in Python, HTML, CSS and basic JavaScript,
+            with hands‑on experience using Flask and Django. Passionate about web development and
+            cybersecurity and eager to gain practical experience while maintaining strong academic performance.
+          </p>
+
+          <!-- Primary actions -->
+          <div class="flex flex-wrap items-center gap-3">
+            <a
+              href="#projects"
+              class="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-xs font-semibold uppercase tracking-wide text-white shadow-lg shadow-indigo-900/80 transition hover:bg-indigo-500"
+            >
+              View Projects
+            </a>
+            <a
+              href="#contact"
+              class="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-xs font-semibold uppercase tracking-wide text-slate-100 shadow-lg shadow-black/50 transition hover:border-primary/60 hover:bg-white/10"
+            >
+              Contact Me
+            </a>
+
+            <div class="ml-1 flex items-center gap-2 text-slate-400">
+              <a
+                href="https://github.com/"
+                target="_blank"
+                class="flex h-9 w-9 items-center justify-center rounded-full bg-slate-900/80 text-slate-200 shadow-lg shadow-black/60 transition hover:bg-white hover:text-slate-900"
+              >
+                <!-- GitHub icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M12 2C6.48 2 2 6.58 2 12.26c0 4.52 2.87 8.36 6.84 9.72.5.1.68-.22.68-.5 0-.25-.01-1.09-.02-1.97-2.78.62-3.37-1.22-3.37-1.22-.45-1.17-1.11-1.48-1.11-1.48-.9-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.55 2.34 1.1 2.91.84.09-.65.35-1.1.63-1.35-2.22-.26-4.55-1.14-4.55-5 0-1.11.39-2.01 1.03-2.72-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.04A9.18 9.18 0 0 1 12 6.1c.85 0 1.71.12 2.51.36 1.9-1.32 2.74-1.04 2.74-1.04.55 1.41.2 2.45.1 2.71.64.71 1.03 1.61 1.03 2.72 0 3.87-2.34 4.74-4.57 4.99.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.8 0 .28.18.61.69.5A10.02 10.02 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z" />
+                </svg>
+              </a>
+              <a
+                href="https://linkedin.com/"
+                target="_blank"
+                class="flex h-9 w-9 items-center justify-center rounded-full bg-slate-900/80 text-slate-200 shadow-lg shadow-black/60 transition hover:bg-white hover:text-slate-900"
+              >
+                <!-- LinkedIn icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M19 3A2.94 2.94 0 0 1 22 6v12a2.94 2.94 0 0 1-3 3H5a2.94 2.94 0 0 1-3-3V6a2.94 2.94 0 0 1 3-3Zm-8.7 7.5H7.2V18h3.1Zm-.16-3.2a1.82 1.82 0 0 0-1.86-1.8h-.03A1.82 1.82 0 0 0 6.4 7.3a1.81 1.81 0 0 0 1.83 1.8h.02A1.82 1.82 0 0 0 10.14 7.3ZM18 13.3c0-2.3-1.23-3.37-2.87-3.37a2.47 2.47 0 0 0-2.24 1.24h-.06v-1.06h-3c0 .7.04 1.93.04 3.18V18h3.06v-3.3c0-.17.01-.33.06-.45a1.67 1.67 0 0 1 1.56-1.1c1.1 0 1.54.84 1.54 2.06V18H18Z" />
+                </svg>
+              </a>
+              <a
+                href="mailto:priyanshiwankhede825@gmail.com"
+                class="flex h-9 w-9 items-center justify-center rounded-full bg-slate-900/80 text-slate-200 shadow-lg shadow-black/60 transition hover:bg-white hover:text-slate-900"
+              >
+                <!-- Mail icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M4 5h16a2 2 0 0 1 2 2v.23l-10 5.56L2 7.23V7a2 2 0 0 1 2-2Zm-.01 4.38L12 14.5l7.99-5.12L20 19H4z" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Stats -->
+          <div class="grid grid-cols-3 gap-3 pt-2 text-xs sm:text-sm" data-reveal>
+            <div
+              class="rounded-2xl border border-white/10 bg-slate-900/80 px-4 py-3 shadow-card"
+            >
+              <p class="text-2xl font-semibold text-white">10+</p>
+              <p class="mt-1 text-[11px] uppercase tracking-wide text-slate-400">
+                Mini Projects
+              </p>
+            </div>
+            <div
+              class="rounded-2xl border border-white/10 bg-slate-900/80 px-4 py-3 shadow-card"
+            >
+              <p class="text-2xl font-semibold text-white">6</p>
+              <p class="mt-1 text-[11px] uppercase tracking-wide text-slate-400">
+                Core Skills
+              </p>
+            </div>
+            <div
+              class="rounded-2xl border border-white/10 bg-slate-900/80 px-4 py-3 shadow-card"
+            >
+              <p class="text-2xl font-semibold text-white">∞</p>
+              <p class="mt-1 text-[11px] uppercase tracking-wide text-slate-400">
+                Learning Mindset
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Profile card -->
+        <div class="relative" data-reveal>
+          <div
+            class="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-slate-900/80 via-slate-900 to-slate-950 p-6 shadow-card sm:p-8"
+          >
+            <!-- Badge -->
+            <div class="mb-6 flex items-center justify-between text-xs text-slate-400">
+              <span class="rounded-full bg-white/5 px-3 py-1 text-[11px] uppercase tracking-wide">
+                Based in India
+              </span>
+              <span class="text-[11px]">
+                Focused on <span class="font-medium text-slate-200">Web • Security</span>
+              </span>
+            </div>
+
+            <!-- Avatar -->
+            <div class="flex flex-col items-center gap-4">
+              <div
+                class="relative flex h-32 w-32 items-center justify-center rounded-full bg-gradient-to-br from-indigo-400 via-indigo-500 to-sky-400 text-4xl font-semibold text-white shadow-lg shadow-indigo-900/60 sm:h-36 sm:w-36"
+              >
+                <span>P</span>
+                <div
+                  class="absolute -bottom-1 right-2 flex items-center gap-1 rounded-full bg-slate-900/90 px-2 py-1 text-[11px] font-medium text-emerald-300 shadow-md shadow-black/50"
+                >
+                  <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+                  <span>Online</span>
+                </div>
+              </div>
+              <div class="text-center">
+                <h2 class="font-display text-lg font-semibold text-white sm:text-xl">
+                  Priyanshi Wankhede
+                </h2>
+                <p class="mt-1 text-xs font-medium uppercase tracking-[0.25em] text-slate-400">
+                  Computer Science Diploma • Cybersecurity
+                </p>
+              </div>
+            </div>
+
+            <!-- Tags -->
+            <div class="mt-6 grid grid-cols-2 gap-3 text-xs">
+              <div
+                class="flex flex-col rounded-2xl border border-white/10 bg-slate-900/70 px-4 py-3 text-left"
+              >
+                <p class="text-[11px] uppercase tracking-wide text-slate-400">
+                  Cybersecurity
+                </p>
+                <p class="mt-1 text-sm font-semibold text-white">
+                  Learning &amp; Practicing
+                </p>
+              </div>
+              <div
+                class="flex flex-col rounded-2xl border border-white/10 bg-slate-900/70 px-4 py-3 text-left"
+              >
+                <p class="text-[11px] uppercase tracking-wide text-slate-400">
+                  UI Development
+                </p>
+                <p class="mt-1 text-sm font-semibold text-white">
+                  Tailwind + JS
+                </p>
+              </div>
+            </div>
+
+            <!-- Pills -->
+            <div class="mt-5 flex flex-wrap gap-2 text-[11px] text-slate-300">
+              <span class="rounded-full bg-white/5 px-3 py-1">
+                Tailwind CSS
+              </span>
+              <span class="rounded-full bg-white/5 px-3 py-1">
+                JavaScript
+              </span>
+              <span class="rounded-full bg-white/5 px-3 py-1">
+                Security Basics
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== About Section ===== -->
+      <section id="about" class="mt-20 space-y-10" data-reveal>
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.25em] text-slate-400">
+              About
+            </p>
+            <h2 class="mt-2 font-display text-2xl font-semibold text-white sm:text-3xl">
+              About Me
+            </h2>
+          </div>
+        </div>
+
+        <div class="grid gap-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+            <div
+              class="space-y-4 rounded-3xl border border-white/10 bg-slate-900/70 p-6 text-sm leading-relaxed text-slate-300 shadow-card sm:p-7"
+          >
+            <p>
+              I am a Computer Science diploma student with strong fundamentals in Python,
+              HTML, CSS and basic JavaScript, working with Flask and Django frameworks.
+              I enjoy building web applications that are clean, usable and secure.
+            </p>
+            <p>
+              I am passionate about web development and cybersecurity, and I am eager to
+              gain practical industry experience through internships and real‑world projects
+              while continuing to perform well academically.
+            </p>
+          </div>
+
+          <div class="space-y-4 text-sm">
+            <div
+              class="rounded-3xl border border-white/10 bg-slate-900/70 p-5 shadow-card"
+            >
+              <h3 class="text-xs font-semibold uppercase tracking-[0.25em] text-slate-400">
+                Education
+              </h3>
+              <p class="mt-2 text-sm font-semibold text-white">
+                Diploma in Computer Science &amp; Engineering
+              </p>
+              <p class="mt-1 text-xs text-slate-300">
+                Govt. Women’s Polytechnic College (2023–2026) • 4th semester – 7.88 SGPA.
+                Alpine Academy (2022-2023) • 10th Standard – 62.5%
+              </p>
+            </div>
+            <div
+              class="rounded-3xl border border-white/10 bg-slate-900/70 p-5 shadow-card"
+            >
+              <h3 class="text-xs font-semibold uppercase tracking-[0.25em] text-slate-400">
+                Career Goal
+              </h3>
+              <p class="mt-2 text-sm text-slate-300">
+                To grow as a web developer and cybersecurity professional, building secure,
+                modern applications while continuously learning new technologies.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Skills Section ===== -->
+      <section id="skills" class="mt-20 space-y-8" data-reveal>
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.25em] text-slate-400">
+              Skills
+            </p>
+            <h2 class="mt-2 font-display text-2xl font-semibold text-white sm:text-3xl">
+              Core Skills &amp; Tools
+            </h2>
+          </div>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <!-- Skill card -->
+          <div
+            class="group rounded-3xl border border-white/10 bg-slate-900/70 p-5 shadow-card transition hover:-translate-y-1 hover:border-primary/60 hover:bg-slate-900"
+          >
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-semibold text-white">HTML5</h3>
+              <span class="rounded-full bg-emerald-500/10 px-2.5 py-1 text-[11px] text-emerald-300">
+                Advanced
+              </span>
+            </div>
+            <p class="mt-2 text-xs text-slate-300">
+              Semantic, accessible markup with clean structure.
+            </p>
+          </div>
+
+          <div
+            class="group rounded-3xl border border-white/10 bg-slate-900/70 p-5 shadow-card transition hover:-translate-y-1 hover:border-primary/60 hover:bg-slate-900"
+          >
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-semibold text-white">CSS3</h3>
+              <span class="rounded-full bg-sky-500/10 px-2.5 py-1 text-[11px] text-sky-300">
+                Advanced
+              </span>
+            </div>
+            <p class="mt-2 text-xs text-slate-300">
+              Styling responsive layouts and building clean UI components.
+            </p>
+          </div>
+
+          <div
+            class="group rounded-3xl border border-white/10 bg-slate-900/70 p-5 shadow-card transition hover:-translate-y-1 hover:border-primary/60 hover:bg-slate-900"
+          >
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-semibold text-white">JavaScript</h3>
+              <span class="rounded-full bg-indigo-500/10 px-2.5 py-1 text-[11px] text-indigo-300">
+                Intermediate
+              </span>
+            </div>
+            <p class="mt-2 text-xs text-slate-300">
+              DOM interactions, animations, and UI logic.
+            </p>
+          </div>
+
+          <div
+            class="group rounded-3xl border border-white/10 bg-slate-900/70 p-5 shadow-card transition hover:-translate-y-1 hover:border-primary/60 hover:bg-slate-900"
+          >
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-semibold text-white">Python</h3>
+              <span class="rounded-full bg-fuchsia-500/10 px-2.5 py-1 text-[11px] text-fuchsia-300">
+                Intermediate
+              </span>
+            </div>
+            <p class="mt-2 text-xs text-slate-300">
+              Scripting, automation, and security tooling basics.
+            </p>
+          </div>
+
+          <div
+            class="group rounded-3xl border border-white/10 bg-slate-900/70 p-5 shadow-card transition hover:-translate-y-1 hover:border-primary/60 hover:bg-slate-900"
+          >
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-semibold text-white">Cybersecurity</h3>
+              <span class="rounded-full bg-amber-500/10 px-2.5 py-1 text-[11px] text-amber-300">
+                Learning
+              </span>
+            </div>
+            <p class="mt-2 text-xs text-slate-300">
+              Basics of web security, secure coding practices and vulnerability awareness.
+            </p>
+          </div>
+
+          <div
+            class="group rounded-3xl border border-white/10 bg-slate-900/70 p-5 shadow-card transition hover:-translate-y-1 hover:border-primary/60 hover:bg-slate-900"
+          >
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-semibold text-white">Frameworks &amp; Tools</h3>
+              <span class="rounded-full bg-rose-500/10 px-2.5 py-1 text-[11px] text-rose-300">
+                Basics
+              </span>
+            </div>
+            <p class="mt-2 text-xs text-slate-300">
+              Working with Flask, Django, Tkinter and XAMPP; using Git for version control basics.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Projects Section ===== -->
+      <section id="projects" class="mt-20 space-y-8" data-reveal>
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.25em] text-slate-400">
+              Projects
+            </p>
+            <h2 class="mt-2 font-display text-2xl font-semibold text-white sm:text-3xl">
+              Featured Projects
+            </h2>
+          </div>
+        </div>
+
+        <div class="grid gap-6 md:grid-cols-2">
+          <!-- Project 1: Cloud security management dashboard -->
+          <article
+            class="group flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-slate-900/70 shadow-card transition hover:-translate-y-1 hover:border-primary/60 hover:bg-slate-900"
+          >
+            <div class="relative overflow-hidden">
+              <div
+                class="h-40 bg-gradient-to-br from-indigo-500 via-sky-500 to-emerald-400 transition duration-500 group-hover:scale-105"
+              ></div>
+            </div>
+            <div class="flex flex-1 flex-col gap-4 p-5 sm:p-6">
+              <div class="space-y-2">
+                <h3 class="text-sm font-semibold text-white sm:text-base">
+                  Cloud Security Management Dashboard (Working)
+                </h3>
+                <p class="text-xs text-slate-300">
+                  A dashboard interface for monitoring cloud resources and basic security
+                  metrics, designed to practice web security concepts and data visualization.
+                </p>
+              </div>
+              <div class="mt-auto flex flex-wrap items-center gap-2 text-[11px] text-slate-300">
+                <span class="rounded-full bg-white/5 px-3 py-1">HTML</span>
+                <span class="rounded-full bg-white/5 px-3 py-1">CSS</span>
+                <span class="rounded-full bg-white/5 px-3 py-1">JavaScript</span>
+              </div>
+              <div class="mt-3 flex flex-wrap gap-3">
+                <a
+                  href="#"
+                  class="inline-flex items-center justify-center rounded-full bg-primary px-4 py-1.5 text-[11px] font-semibold uppercase tracking-wide text-white shadow-md shadow-indigo-900/80 transition hover:bg-indigo-500"
+                >
+                  Live Demo
+                </a>
+                <a
+                  href="#"
+                  class="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-wide text-slate-100 transition hover:border-primary/60 hover:bg-white/10"
+                >
+                  GitHub
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: Django todo list app -->
+          <article
+            class="group flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-slate-900/70 shadow-card transition hover:-translate-y-1 hover:border-primary/60 hover:bg-slate-900"
+          >
+            <div class="relative overflow-hidden">
+              <div
+                class="h-40 bg-gradient-to-br from-emerald-400 via-teal-400 to-sky-500 transition duration-500 group-hover:scale-105"
+              ></div>
+            </div>
+            <div class="flex flex-1 flex-col gap-4 p-5 sm:p-6">
+              <div class="space-y-2">
+                <h3 class="text-sm font-semibold text-white sm:text-base">
+                  Todo List App using Django
+                </h3>
+                <p class="text-xs text-slate-300">
+                  A full‑stack task manager where users can add, update and delete tasks,
+                  built to practice Django, templates and basic CRUD operations.
+                </p>
+              </div>
+              <div class="mt-auto flex flex-wrap items-center gap-2 text-[11px] text-slate-300">
+                <span class="rounded-full bg-white/5 px-3 py-1">Python</span>
+                <span class="rounded-full bg-white/5 px-3 py-1">Django</span>
+                <span class="rounded-full bg-white/5 px-3 py-1">HTML &amp; CSS</span>
+              </div>
+              <div class="mt-3 flex flex-wrap gap-3">
+                <a
+                  href="#"
+                  class="inline-flex items-center justify-center rounded-full bg-primary px-4 py-1.5 text-[11px] font-semibold uppercase tracking-wide text-white shadow-md shadow-indigo-900/80 transition hover:bg-indigo-500"
+                >
+                  Live Demo
+                </a>
+                <a
+                  href="#"
+                  class="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-wide text-slate-100 transition hover:border-primary/60 hover:bg-white/10"
+                >
+                  GitHub
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===== Services Section (Optional) ===== -->
+      <section id="services" class="mt-20 space-y-8" data-reveal>
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.25em] text-slate-400">
+              Services
+            </p>
+            <h2 class="mt-2 font-display text-2xl font-semibold text-white sm:text-3xl">
+              What I Can Help With
+            </h2>
+          </div>
+        </div>
+
+        <div class="grid gap-6 md:grid-cols-2">
+          <div
+            class="group flex flex-col rounded-3xl border border-white/10 bg-slate-900/70 p-5 shadow-card transition hover:-translate-y-1 hover:border-primary/60 hover:bg-slate-900"
+          >
+            <h3 class="text-sm font-semibold text-white">Graphic Design</h3>
+            <p class="mt-2 text-xs text-slate-300">
+              Simple, clean visuals for social media, presentations, and web
+              assets using modern design tools.
+            </p>
+          </div>
+
+          <div
+            class="group flex flex-col rounded-3xl border border-white/10 bg-slate-900/70 p-5 shadow-card transition hover:-translate-y-1 hover:border-primary/60 hover:bg-slate-900"
+          >
+            <h3 class="text-sm font-semibold text-white">Web Development</h3>
+            <p class="mt-2 text-xs text-slate-300">
+              Frontend development with HTML, CSS, Tailwind, and JavaScript with
+              a focus on responsive, accessible UIs.
+            </p>
+          </div>
+
+          <div
+            class="group flex flex-col rounded-3xl border border-white/10 bg-slate-900/70 p-5 shadow-card transition hover:-translate-y-1 hover:border-primary/60 hover:bg-slate-900"
+          >
+           
+        
+        </section>
+
+      <!-- ===== Contact Section ===== -->
+      <section id="contact" class="mt-20 space-y-8" data-reveal>
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.25em] text-slate-400">
+              Contact
+            </p>
+            <h2 class="mt-2 font-display text-2xl font-semibold text-white sm:text-3xl">
+              Let’s Build Something
+            </h2>
+            <p class="mt-2 text-sm text-slate-300">
+              Have an idea, opportunity, or question? Feel free to reach out.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
+          <!-- Contact form -->
+          <form
+            class="space-y-4 rounded-3xl border border-white/10 bg-slate-900/70 p-6 shadow-card sm:p-7"
+          >
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div class="space-y-1.5">
+                <label for="name" class="text-xs font-medium text-slate-200">Name</label>
+                <input
+                  id="name"
+                  type="text"
+                  placeholder="Your name"
+                  class="w-full rounded-2xl border border-white/10 bg-slate-950/70 px-3.5 py-2.5 text-sm text-white outline-none ring-primary/40 placeholder:text-slate-500 focus:border-primary/70 focus:ring-2"
+                />
+              </div>
+              <div class="space-y-1.5">
+                <label for="email" class="text-xs font-medium text-slate-200">Email</label>
+                <input
+                  id="email"
+                  type="email"
+                  placeholder="priyanshiwankhede825@gmail.com"
+                  class="w-full rounded-2xl border border-white/10 bg-slate-950/70 px-3.5 py-2.5 text-sm text-white outline-none ring-primary/40 placeholder:text-slate-500 focus:border-primary/70 focus:ring-2"
+                />
+              </div>
+            </div>
+            <div class="space-y-1.5">
+              <label for="message" class="text-xs font-medium text-slate-200">Message</label>
+              <textarea
+                id="message"
+                rows="4"
+                placeholder="Tell me a bit about what you have in mind..."
+                class="w-full resize-none rounded-2xl border border-white/10 bg-slate-950/70 px-3.5 py-2.5 text-sm text-white outline-none ring-primary/40 placeholder:text-slate-500 focus:border-primary/70 focus:ring-2"
+              ></textarea>
+            </div>
+            <button
+              type="submit"
+              class="inline-flex items-center justify-center rounded-full bg-primary px-6 py-2.5 text-xs font-semibold uppercase tracking-wide text-white shadow-lg shadow-indigo-900/80 transition hover:bg-indigo-500"
+            >
+              Send Message
+            </button>
+          </form>
+
+          <!-- Contact info -->
+          <div class="space-y-4 text-sm">
+            <div
+              class="rounded-3xl border border-white/10 bg-slate-900/70 p-5 shadow-card"
+            >
+              <h3 class="text-xs font-semibold uppercase tracking-[0.25em] text-slate-400">
+                Connect
+              </h3>
+              <p class="mt-2 text-sm text-slate-300">
+                Prefer email or social? You can also reach me directly by phone:
+              </p>
+              <div class="mt-3 flex flex-wrap gap-2 text-xs text-slate-200">
+                <a
+                  href="mailto:priyanshiwankhede825@gmail.com"
+                  class="inline-flex items-center gap-2 rounded-full bg-white/5 px-3 py-1.5 transition hover:bg-white/10"
+                >
+                  <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+                  priyanshiwankhede825@gmail.com
+                </a>
+                <span class="inline-flex items-center gap-2 rounded-full bg-white/5 px-3 py-1.5">
+                  <span class="h-1.5 w-1.5 rounded-full bg-sky-400"></span>
+                  +91&nbsp;95166&nbsp;46417
+                </span>
+                <a
+                  href="https://github.com/"
+                  target="_blank"
+                  class="inline-flex items-center gap-2 rounded-full bg-white/5 px-3 py-1.5 transition hover:bg-white/10"
+                >
+                  GitHub
+                </a>
+                <a
+                  href="https://linkedin.com/"
+                  target="_blank"
+                  class="inline-flex items-center gap-2 rounded-full bg-white/5 px-3 py-1.5 transition hover:bg-white/10"
+                >
+                  LinkedIn
+                </a>
+              </div>
+            </div>
+
+            <div
+              class="rounded-3xl border border-dashed border-white/15 bg-slate-900/50 p-5 text-xs text-slate-300"
+            >
+              <p>
+                This is a static demo form. You can hook it up to services like
+                Formspree, EmailJS, or a custom backend to actually receive
+                messages.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===== Footer ===== -->
+    <footer class="border-t border-white/10 bg-slate-950/80">
+      <div class="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-6 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+        <p>
+          © <span id="year"></span> Priyanshi Wankhede. All rights reserved.
+        </p>
+        <div class="flex items-center gap-3">
+          <a href="https://github.com/" target="_blank" class="hover:text-white">
+            GitHub
+          </a>
+          <span class="h-1 w-1 rounded-full bg-slate-600"></span>
+          <a href="https://linkedin.com/" target="_blank" class="hover:text-white">
+            LinkedIn
+          </a>
+          <span class="h-1 w-1 rounded-full bg-slate-600"></span>
+          <a href="#home" class="hover:text-white">
+            Back to top
+          </a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===== Minimal JavaScript ===== -->
+  <script>
+    // --- Dark mode ---
+    (function () {
+      const root = document.documentElement;
+      const themeToggle = document.getElementById('theme-toggle');
+      const lightIcon = document.getElementById('theme-toggle-light-icon');
+      const darkIcon = document.getElementById('theme-toggle-dark-icon');
+
+      function setTheme(dark) {
+        if (dark) {
+          root.classList.add('dark');
+          lightIcon.classList.add('hidden');
+          darkIcon.classList.remove('hidden');
+          localStorage.setItem('theme', 'dark');
+        } else {
+          root.classList.remove('dark');
+          darkIcon.classList.add('hidden');
+          lightIcon.classList.remove('hidden');
+          localStorage.setItem('theme', 'light');
+        }
+      }
+
+      // On load
+      const stored = localStorage.getItem('theme');
+      if (stored === 'dark' || (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        setTheme(true);
+      } else {
+        setTheme(false);
+      }
+
+      themeToggle.addEventListener('click', () => {
+        setTheme(!root.classList.contains('dark'));
+      });
+    })();
+
+    // --- Mobile navigation toggle ---
+    (function () {
+      const btn = document.getElementById('mobile-menu-btn');
+      const menu = document.getElementById('mobile-nav');
+
+      btn.addEventListener('click', () => {
+        menu.classList.toggle('hidden');
+      });
+
+      // Close menu on link click
+      menu.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+          menu.classList.add('hidden');
+        });
+      });
+    })();
+
+    // --- Smooth scroll (with small offset for sticky header) ---
+    document.querySelectorAll('a[href^="#"]').forEach((link) => {
+      link.addEventListener('click', function (e) {
+        const targetId = this.getAttribute('href').slice(1);
+        const target = document.getElementById(targetId);
+        if (!target) return;
+
+        e.preventDefault();
+        const headerOffset = 72;
+        const elementPosition = target.getBoundingClientRect().top + window.scrollY;
+        const offsetPosition = elementPosition - headerOffset;
+
+        window.scrollTo({
+          top: offsetPosition,
+          behavior: 'smooth',
+        });
+      });
+    });
+
+    // --- Scroll reveal animations ---
+    (function () {
+      const revealEls = document.querySelectorAll('[data-reveal]');
+      if (!('IntersectionObserver' in window) || revealEls.length === 0) return;
+
+      revealEls.forEach((el) => {
+        el.classList.add('opacity-0', 'translate-y-6', 'transition', 'duration-700');
+      });
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.remove('opacity-0', 'translate-y-6');
+              entry.target.classList.add('opacity-100', 'translate-y-0');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.15 }
+      );
+
+      revealEls.forEach((el) => observer.observe(el));
+    })();
+
+    // --- Current year in footer ---
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
